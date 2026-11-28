@@ -15,7 +15,7 @@ separate repositories keep each site under GitHub Pages' 1 GB.
 | Folder | What orOS does with it | Model | Licence | Download |
 |---|---|---|---|---|
 | `florence-2-base-ft/` | Photos: a photo's description; Writer and Layout: alt text (all on the device) | Microsoft Florence-2 base-ft, int8 ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~263 MB |
-| `whisper-small/` | Notes: Dictate; Assistant: voice input; Montage: subtitles (speech to text on the device, used where the browser has WebGPU) | OpenAI Whisper small, 4-bit ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~300 MB |
+| `whisper-small/` | Notes: Dictate; Assistant: voice input (speech to text on the device, used where the browser has WebGPU) | OpenAI Whisper small, 4-bit ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~300 MB |
 
 Each folder has the licence of its files. `index.json` records, for every
 file, its size and SHA-256, and for the Hugging Face copies the upstream
