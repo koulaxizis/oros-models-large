@@ -18,6 +18,18 @@
     "tokenizer_config.json"
    ],
    "licence": "MIT (model, (c) Microsoft); ONNX export Apache-2.0 (onnx-community)"
+  },
+  {
+   "dir": "whisper-small",
+   "repo": "onnx-community/whisper-small",
+   "revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
+   "files": [
+    "onnx/encoder_model_q4.onnx",
+    "onnx/decoder_model_merged_q4.onnx",
+    "vocab.json",
+    "generation_config.json"
+   ],
+   "licence": "MIT (model, (c) OpenAI); ONNX export Apache-2.0 (onnx-community)"
   }
  ],
  "local": []
