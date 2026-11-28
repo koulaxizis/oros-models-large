@@ -16,6 +16,7 @@ separate repositories keep each site under GitHub Pages' 1 GB.
 |---|---|---|---|---|
 | `florence-2-base-ft/` | Photos: a photo's description; Writer and Layout: alt text (all on the device) | Microsoft Florence-2 base-ft, int8 ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~263 MB |
 | `whisper-small/` | Notes: Dictate; Assistant: voice input (speech to text on the device, used where the browser has WebGPU) | OpenAI Whisper small, 4-bit ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~300 MB |
+| `realesrgan/` | Photo Lab: Enlarge with AI 2×/4× with a Noise removal slider (on the device) | Real-ESRGAN general x4v3 and wdn-x4v3 in one graph, written by `tools/convert_realesrgan.py --wdn` | BSD-3-Clause | ~9.7 MB |
 
 Each folder has the licence of its files. `index.json` records, for every
 file, its size and SHA-256, and for the Hugging Face copies the upstream
@@ -36,3 +37,20 @@ the result; on pull requests it only checks the hashes
 (`python3 tools/mirror.py --check`).
 
 The same tools as oros-models-vision; keep them in step.
+
+## `realesrgan/` is not a copy
+
+Real-ESRGAN publishes only PyTorch `.pth` files. `tools/convert_realesrgan.py`
+(numpy and onnx only, no PyTorch) reads `realesr-general-x4v3.pth` and
+`realesr-general-wdn-x4v3.pth` from the v0.2.5.0 release, checks their
+SHA-256 and writes one ONNX graph with a second input `dn` (0..1, the
+denoise strength): every weight is `wdn + dn × (x4v3 − wdn)`, Real-ESRGAN's
+own weight mixing. `dn` 1 gives exactly the one-model graph that
+koulaxizis/oros-models-vision serves (`realesrgan/realesr-general-x4v3.onnx`,
+same tool without `--wdn`). The output is byte for byte reproducible:
+
+    python3 tools/convert_realesrgan.py realesr-general-x4v3.pth \
+        realesrgan/realesr-general-dni-x4v3.onnx \
+        --sha 8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292 \
+        --wdn realesr-general-wdn-x4v3.pth \
+        --wdn-sha 1641f8c4464b9f097c9fdda5589273713f67cf59f3d909e0bd688f0cee269dca
