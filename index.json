@@ -444,6 +444,270 @@
      "size": 93746540
     }
    ]
+  },
+  "whisper-small": {
+   "repo": "onnx-community/whisper-small",
+   "revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
+   "source": "https://huggingface.co/onnx-community/whisper-small/tree/36050c46d777d46dc4b5f43f6d90574fc38f8732",
+   "licence": "MIT (model, (c) OpenAI); ONNX export Apache-2.0 (onnx-community)",
+   "files": {
+    "onnx/encoder_model_q4.onnx": {
+     "size": 66182104,
+     "sha": "9f088ad0fe15ba2cf094c9fb22ac7fe1111fc9ef317c1e4d1f6a3bca38a931ba"
+    },
+    "onnx/decoder_model_merged_q4.onnx": {
+     "size": 233149327,
+     "sha": "795c61b344576719c2b249cc9911c78b4cc552c8c6a5407be21a3380a0791b13",
+     "parts": [
+      {
+       "size": 95000000,
+       "sha": "1d52bbafed63af5fa915a36b81a9f9a80d9fd288034af53c2d007f77b0b79b9c"
+      },
+      {
+       "size": 95000000,
+       "sha": "757f26f9186e9b768f6e4c5b82d552b6c2c417e75af8d9a1ecff8ae6a07a3ff5"
+      },
+      {
+       "size": 43149327,
+       "sha": "aa2f1b0c35467b2dcea8a712ffa28faf53ef7061676677da03bb30e86bfad2e4"
+      }
+     ]
+    },
+    "vocab.json": {
+     "size": 1036584,
+     "sha": "50d6a919f0a0601d56a04eb583c780d18553aa388254ba3158eb6a00f13e2c1a"
+    },
+    "generation_config.json": {
+     "size": 3893,
+     "sha": "f538b28220c6a6d6f1af1458d4141cacb4ef4963df3de98a19490440c412ddf0"
+    }
+   },
+   "upstreamOnnx": [
+    {
+     "path": "onnx/decoder_model.onnx",
+     "size": 614865004
+    },
+    {
+     "path": "onnx/decoder_model.onnx",
+     "size": 614865004
+    },
+    {
+     "path": "onnx/decoder_model_bnb4.onnx",
+     "size": 225599806
+    },
+    {
+     "path": "onnx/decoder_model_bnb4.onnx",
+     "size": 225599806
+    },
+    {
+     "path": "onnx/decoder_model_fp16.onnx",
+     "size": 307924740
+    },
+    {
+     "path": "onnx/decoder_model_fp16.onnx",
+     "size": 307924740
+    },
+    {
+     "path": "onnx/decoder_model_int8.onnx",
+     "size": 155989346
+    },
+    {
+     "path": "onnx/decoder_model_int8.onnx",
+     "size": 155989346
+    },
+    {
+     "path": "onnx/decoder_model_merged.onnx",
+     "size": 615324301
+    },
+    {
+     "path": "onnx/decoder_model_merged.onnx",
+     "size": 615324301
+    },
+    {
+     "path": "onnx/decoder_model_merged_bnb4.onnx",
+     "size": 226073167
+    },
+    {
+     "path": "onnx/decoder_model_merged_bnb4.onnx",
+     "size": 226073167
+    },
+    {
+     "path": "onnx/decoder_model_merged_fp16.onnx",
+     "size": 308583076
+    },
+    {
+     "path": "onnx/decoder_model_merged_fp16.onnx",
+     "size": 308583076
+    },
+    {
+     "path": "onnx/decoder_model_merged_int8.onnx",
+     "size": 156750845
+    },
+    {
+     "path": "onnx/decoder_model_merged_int8.onnx",
+     "size": 156750845
+    },
+    {
+     "path": "onnx/decoder_model_merged_q4.onnx",
+     "size": 233149327
+    },
+    {
+     "path": "onnx/decoder_model_merged_q4.onnx",
+     "size": 233149327
+    },
+    {
+     "path": "onnx/decoder_model_merged_quantized.onnx",
+     "size": 156750845
+    },
+    {
+     "path": "onnx/decoder_model_merged_quantized.onnx",
+     "size": 156750845
+    },
+    {
+     "path": "onnx/decoder_model_merged_uint8.onnx",
+     "size": 156750906
+    },
+    {
+     "path": "onnx/decoder_model_merged_uint8.onnx",
+     "size": 156750906
+    },
+    {
+     "path": "onnx/decoder_model_q4.onnx",
+     "size": 232676830
+    },
+    {
+     "path": "onnx/decoder_model_q4.onnx",
+     "size": 232676830
+    },
+    {
+     "path": "onnx/decoder_model_quantized.onnx",
+     "size": 155989346
+    },
+    {
+     "path": "onnx/decoder_model_quantized.onnx",
+     "size": 155989346
+    },
+    {
+     "path": "onnx/decoder_model_uint8.onnx",
+     "size": 155989407
+    },
+    {
+     "path": "onnx/decoder_model_uint8.onnx",
+     "size": 155989407
+    },
+    {
+     "path": "onnx/decoder_with_past_model.onnx",
+     "size": 558117914
+    },
+    {
+     "path": "onnx/decoder_with_past_model.onnx",
+     "size": 558117914
+    },
+    {
+     "path": "onnx/decoder_with_past_model_bnb4.onnx",
+     "size": 217509476
+    },
+    {
+     "path": "onnx/decoder_with_past_model_bnb4.onnx",
+     "size": 217509476
+    },
+    {
+     "path": "onnx/decoder_with_past_model_fp16.onnx",
+     "size": 279478163
+    },
+    {
+     "path": "onnx/decoder_with_past_model_fp16.onnx",
+     "size": 279478163
+    },
+    {
+     "path": "onnx/decoder_with_past_model_int8.onnx",
+     "size": 141652708
+    },
+    {
+     "path": "onnx/decoder_with_past_model_int8.onnx",
+     "size": 141652708
+    },
+    {
+     "path": "onnx/decoder_with_past_model_q4.onnx",
+     "size": 223701932
+    },
+    {
+     "path": "onnx/decoder_with_past_model_q4.onnx",
+     "size": 223701932
+    },
+    {
+     "path": "onnx/decoder_with_past_model_quantized.onnx",
+     "size": 141652708
+    },
+    {
+     "path": "onnx/decoder_with_past_model_quantized.onnx",
+     "size": 141652708
+    },
+    {
+     "path": "onnx/decoder_with_past_model_uint8.onnx",
+     "size": 141652756
+    },
+    {
+     "path": "onnx/decoder_with_past_model_uint8.onnx",
+     "size": 141652756
+    },
+    {
+     "path": "onnx/encoder_model.onnx",
+     "size": 352825870
+    },
+    {
+     "path": "onnx/encoder_model.onnx",
+     "size": 352825870
+    },
+    {
+     "path": "onnx/encoder_model_bnb4.onnx",
+     "size": 60874216
+    },
+    {
+     "path": "onnx/encoder_model_bnb4.onnx",
+     "size": 60874216
+    },
+    {
+     "path": "onnx/encoder_model_fp16.onnx",
+     "size": 176607756
+    },
+    {
+     "path": "onnx/encoder_model_fp16.onnx",
+     "size": 176607756
+    },
+    {
+     "path": "onnx/encoder_model_int8.onnx",
+     "size": 92326127
+    },
+    {
+     "path": "onnx/encoder_model_int8.onnx",
+     "size": 92326127
+    },
+    {
+     "path": "onnx/encoder_model_q4.onnx",
+     "size": 66182104
+    },
+    {
+     "path": "onnx/encoder_model_q4.onnx",
+     "size": 66182104
+    },
+    {
+     "path": "onnx/encoder_model_quantized.onnx",
+     "size": 92326160
+    },
+    {
+     "path": "onnx/encoder_model_quantized.onnx",
+     "size": 92326160
+    },
+    {
+     "path": "onnx/encoder_model_uint8.onnx",
+     "size": 92326160
+    },
+    {
+     "path": "onnx/encoder_model_uint8.onnx",
+     "size": 92326160
+    }
+   ]
   }
  }
 }

@@ -30,8 +30,20 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -m "Mirror models from sources.json (tools/mirror.py)"
-          git push
+          git reset -q
+          # One commit and push per model file (each under 95 MB): a single
+          # push of a few hundred MB times out (HTTP 408). index.json last,
+          # so it never names a file the branch does not have yet.
+          git ls-files --others --modified --exclude-standard | grep -v '^index.json$' | while read -r f; do
+            git add -- "$f"
+            git commit -q -m "Mirror $f (tools/mirror.py)"
+            for i in 1 2 3; do git push && break; sleep 10; done
+          done
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Mirror models from sources.json (tools/mirror.py)"
+            git push
+          fi
   check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
