@@ -5,8 +5,6 @@ unchanged; tools/convert_realesrgan.py --wdn wrote both sets into one ONNX
 graph that mixes them by the input "dn" (Real-ESRGAN's own "dni").
 Licensed under the BSD 3-Clause License below.
 
-BSD 3-Clause License below.
-
 BSD 3-Clause License
 
 Copyright (c) 2021, Xintao Wang
