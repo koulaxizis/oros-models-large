@@ -1,0 +1,24 @@
+{
+ "note": "What tools/mirror.py copies from Hugging Face, unchanged. 'revision' pins the upstream commit; 'main' is resolved to a commit on the first run and written to index.json, which later runs keep.",
+ "hf": [
+  {
+   "dir": "florence-2-base-ft",
+   "repo": "onnx-community/Florence-2-base-ft",
+   "revision": "e88a44eaf3791a35eae0c5a47b3dbcd36e67eb6f",
+   "files": [
+    "onnx/vision_encoder_quantized.onnx",
+    "onnx/embed_tokens_quantized.onnx",
+    "onnx/encoder_model_quantized.onnx",
+    "onnx/decoder_model_merged_quantized.onnx",
+    "vocab.json",
+    "merges.txt",
+    "config.json",
+    "preprocessor_config.json",
+    "generation_config.json",
+    "tokenizer_config.json"
+   ],
+   "licence": "MIT (model, (c) Microsoft); ONNX export Apache-2.0 (onnx-community)"
+  }
+ ],
+ "local": []
+}
