@@ -30,6 +30,17 @@
     "generation_config.json"
    ],
    "licence": "MIT (model, (c) OpenAI); ONNX export Apache-2.0 (onnx-community)"
+  },
+  {
+   "dir": "birefnet-lite",
+   "repo": "onnx-community/BiRefNet_lite-ONNX",
+   "revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+   "files": [
+    "onnx/model_fp16.onnx",
+    "config.json",
+    "preprocessor_config.json"
+   ],
+   "licence": "MIT (model, (c) Peng Zheng et al., ZhengPeng7/BiRefNet); ONNX export by onnx-community, MIT"
   }
  ],
  "local": [
