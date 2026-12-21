@@ -17,6 +17,7 @@ separate repositories keep each site under GitHub Pages' 1 GB.
 | `florence-2-base-ft/` | Photos: a photo's description; Writer and Layout: alt text (all on the device) | Microsoft Florence-2 base-ft, int8 ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~263 MB |
 | `whisper-small/` | Notes: Dictate; Assistant: voice input (speech to text on the device, used where the browser has WebGPU) | OpenAI Whisper small, 4-bit ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~300 MB |
 | `realesrgan/` | Photo Lab: Enlarge with AI 2×/4× with a Noise removal slider (on the device) | Real-ESRGAN general x4v3 and wdn-x4v3 in one graph, written by `tools/convert_realesrgan.py --wdn` | BSD-3-Clause | ~9.7 MB |
+| `birefnet-lite/` | Photo Lab and Atelier: Remove background, high quality (on the device, with the browser's graphics card) | BiRefNet lite (Peng Zheng et al.), fp16 ONNX export by onnx-community | MIT | ~115 MB |
 
 Each folder has the licence of its files. `index.json` records, for every
 file, its size and SHA-256, and for the Hugging Face copies the upstream
