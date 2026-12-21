@@ -709,6 +709,54 @@
     }
    ]
   },
+  "birefnet-lite": {
+   "repo": "onnx-community/BiRefNet_lite-ONNX",
+   "revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+   "source": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/tree/de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+   "licence": "MIT (model, (c) Peng Zheng et al., ZhengPeng7/BiRefNet); ONNX export by onnx-community, MIT",
+   "files": {
+    "onnx/model_fp16.onnx": {
+     "size": 114538221,
+     "sha": "d39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402",
+     "parts": [
+      {
+       "size": 95000000,
+       "sha": "8cdb8b933b8405da09ff9bf8185d1eb3259773f28c4aea24be1d18ef8bb0f1b4"
+      },
+      {
+       "size": 19538221,
+       "sha": "5b5ecfba151cad73ee3b00bcaac1034e6e6473c3469e33fe271563cb0bf10c0a"
+      }
+     ]
+    },
+    "config.json": {
+     "size": 81,
+     "sha": "50acd2d700ee3d5facdcf3aab2312bb586372726dce8bdd5741bdae0ca6eb84f"
+    },
+    "preprocessor_config.json": {
+     "size": 391,
+     "sha": "447d9ccb2c4129ab0ca045fc293e7d79dbc45e293ac1e94818d865db77f65a54"
+    }
+   },
+   "upstreamOnnx": [
+    {
+     "path": "onnx/model.onnx",
+     "size": 224005088
+    },
+    {
+     "path": "onnx/model.onnx",
+     "size": 224005088
+    },
+    {
+     "path": "onnx/model_fp16.onnx",
+     "size": 114538221
+    },
+    {
+     "path": "onnx/model_fp16.onnx",
+     "size": 114538221
+    }
+   ]
+  },
   "realesrgan": {
    "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth (sha256 8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292) and https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-wdn-x4v3.pth (sha256 1641f8c4464b9f097c9fdda5589273713f67cf59f3d909e0bd688f0cee269dca), written as one ONNX by tools/convert_realesrgan.py --wdn (numpy 2.5.5, onnx 1.23.2; no PyTorch)",
    "licence": "BSD-3-Clause (realesrgan/LICENSE), (c) 2021 Xintao Wang",
