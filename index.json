@@ -784,6 +784,16 @@
      "sha": "39c155364114a934812922c10cd056294a39fe0ffcfeae22819a86ff79efa059"
     }
    }
+  },
+  "lensfun": {
+   "source": "https://github.com/lensfun/lensfun data/db at commit 4305b30012fc9fff7fe167dafd140116837be698, written as one compact JSON by tools/lensfun_db.py (Python standard library; every number kept as written)",
+   "licence": "CC BY-SA 3.0 (lensfun/LICENSE), (c) the Lensfun contributors",
+   "files": {
+    "lensfun.json": {
+     "size": 1033325,
+     "sha": "9a30153410425348066e6e21bcb6f214eed043dc517dd30d7406138b7497bcc5"
+    }
+   }
   }
  }
 }
