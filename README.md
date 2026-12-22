@@ -18,6 +18,7 @@ separate repositories keep each site under GitHub Pages' 1 GB.
 | `whisper-small/` | Notes: Dictate; Assistant: voice input (speech to text on the device, used where the browser has WebGPU) | OpenAI Whisper small, 4-bit ONNX export by onnx-community | MIT (model), Apache-2.0 (export) | ~300 MB |
 | `realesrgan/` | Photo Lab: Enlarge with AI 2×/4× with a Noise removal slider (on the device) | Real-ESRGAN general x4v3 and wdn-x4v3 in one graph, written by `tools/convert_realesrgan.py --wdn` | BSD-3-Clause | ~9.7 MB |
 | `birefnet-lite/` | Photo Lab and Atelier: Remove background, high quality (on the device, with the browser's graphics card) | BiRefNet lite (Peng Zheng et al.), fp16 ONNX export by onnx-community | MIT | ~115 MB |
+| `libreoffice/` | Converter, Files, Writer, Spreadsheet, Slides: PDF with the exact layout and old .doc/.xls/.ppt, with the optional office pack on computers (on the device, nothing is sent) | LibreOffice compiled to WebAssembly, npm `@bentopdf/libreoffice-wasm` 2.3.1 (the two gzip files as published; orOS ships the small JavaScript files itself) | MPL-2.0 ([source](https://www.libreoffice.org/about-us/source-code/)) | ~77 MB |
 
 Each folder has the licence of its files. `index.json` records, for every
 file, its size and SHA-256, and for the Hugging Face copies the upstream
@@ -28,7 +29,8 @@ repository and the exact commit they came from.
 `sources.json` lists what to copy. `tools/mirror.py` (Python standard library
 only) downloads each file from the pinned upstream commit, checks it against
 upstream (Hugging Face LFS files by their SHA-256, small files by their git
-blob id) and writes `index.json`. A file over 95 MB (GitHub's limit is
+blob id; an npm package's tarball by the registry's sha512 integrity, taking
+out only the named files) and writes `index.json`. A file over 95 MB (GitHub's limit is
 100 MB per file) is stored as `<file>.part00`, `<file>.part01`, … of at most
 95,000,000 bytes; `index.json` keeps the whole file's size and SHA-256 and
 each part's, and orOS (`modelfetch.js`) joins the parts and checks both.

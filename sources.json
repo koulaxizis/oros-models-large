@@ -1,5 +1,5 @@
 {
- "note": "What tools/mirror.py copies from Hugging Face, unchanged. 'revision' pins the upstream commit; 'main' is resolved to a commit on the first run and written to index.json, which later runs keep.",
+ "note": "What tools/mirror.py copies from Hugging Face and npm, unchanged. 'revision' pins the upstream commit; 'main' is resolved to a commit on the first run and written to index.json, which later runs keep.",
  "hf": [
   {
    "dir": "florence-2-base-ft",
@@ -54,6 +54,18 @@
    "sha": {
     "realesr-general-dni-x4v3.onnx": "39c155364114a934812922c10cd056294a39fe0ffcfeae22819a86ff79efa059"
    }
+  }
+ ],
+ "npm": [
+  {
+   "dir": "libreoffice",
+   "package": "@bentopdf/libreoffice-wasm",
+   "version": "2.3.1",
+   "files": [
+    "assets/soffice.wasm.gz",
+    "assets/soffice.data.gz"
+   ],
+   "licence": "MPL-2.0 (LibreOffice, The Document Foundation; WebAssembly build by BentoPDF)"
   }
  ]
 }
