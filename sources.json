@@ -1,5 +1,5 @@
 {
- "note": "What tools/mirror.py copies from Hugging Face, unchanged. 'revision' pins the upstream commit; 'main' is resolved to a commit on the first run and written to index.json, which later runs keep.",
+ "note": "What tools/mirror.py copies from Hugging Face and npm, unchanged. 'revision' pins the upstream commit; 'main' is resolved to a commit on the first run and written to index.json, which later runs keep.",
  "hf": [
   {
    "dir": "florence-2-base-ft",
@@ -54,6 +54,29 @@
    "sha": {
     "realesr-general-dni-x4v3.onnx": "39c155364114a934812922c10cd056294a39fe0ffcfeae22819a86ff79efa059"
    }
+  },
+  {
+   "dir": "lensfun",
+   "files": [
+    "lensfun.json"
+   ],
+   "source": "https://github.com/lensfun/lensfun data/db at commit 4305b30012fc9fff7fe167dafd140116837be698, written as one compact JSON by tools/lensfun_db.py (Python standard library; every number kept as written)",
+   "licence": "CC BY-SA 3.0 (lensfun/LICENSE), (c) the Lensfun contributors",
+   "sha": {
+    "lensfun.json": "9a30153410425348066e6e21bcb6f214eed043dc517dd30d7406138b7497bcc5"
+   }
+  }
+ ],
+ "npm": [
+  {
+   "dir": "libreoffice",
+   "package": "@bentopdf/libreoffice-wasm",
+   "version": "2.3.1",
+   "files": [
+    "assets/soffice.wasm.gz",
+    "assets/soffice.data.gz"
+   ],
+   "licence": "MPL-2.0 (LibreOffice, The Document Foundation; WebAssembly build by BentoPDF)"
   }
  ]
 }

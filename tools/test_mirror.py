@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for tools/mirror.py's split of big files (standard library only).
+"""Offline tests for tools/mirror.py: split of big files and npm copies (standard library only).
 
 Run: python3 tools/test_mirror.py
 """
@@ -126,6 +126,96 @@ class SplitTest(unittest.TestCase):
         self.hub.files["onnx/model.onnx"] = BIG[:-1] + b"\1"
         with self.assertRaises(SystemExit):
             self.run_mirror()
+
+
+def make_tgz(members):
+    import io, tarfile
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        for name, data in members.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
+class FakeNpm:
+    def __init__(self):
+        self.tgz = make_tgz({"package/assets/big.wasm.gz": BIG, "package/assets/run.js": SMALL,
+                             "package/package.json": b"{}"})
+        self.downloads = []
+        self.integrity = None
+
+    def get_json(self, url):
+        import base64
+        assert url == mirror.NPM + "/@x%2Fpkg/1.0.0", url
+        integ = self.integrity or "sha512-" + base64.b64encode(hashlib.sha512(self.tgz).digest()).decode()
+        return {"name": "@x/pkg", "version": "1.0.0",
+                "dist": {"tarball": mirror.NPM + "/@x/pkg/-/pkg-1.0.0.tgz", "integrity": integ}}
+
+    def download(self, url, dest):
+        self.downloads.append(url)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "wb") as f:
+            f.write(self.tgz)
+
+
+class NpmTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.files = ["assets/big.wasm.gz", "assets/run.js"]
+        with open(os.path.join(self.root, "sources.json"), "w") as f:
+            json.dump({"npm": [{"dir": "lo", "package": "@x/pkg", "version": "1.0.0",
+                                "files": self.files, "licence": "MPL-2.0"}]}, f)
+        self.npm = FakeNpm()
+        self.saved = (mirror.ROOT, mirror.PART_BYTES, mirror.get_json, mirror.download)
+        mirror.ROOT, mirror.PART_BYTES = self.root, 4000
+        mirror.get_json, mirror.download = self.npm.get_json, self.npm.download
+
+    def tearDown(self):
+        mirror.ROOT, mirror.PART_BYTES, mirror.get_json, mirror.download = self.saved
+        shutil.rmtree(self.root)
+
+    run_mirror = SplitTest.run_mirror
+
+    def model(self):
+        with open(os.path.join(self.root, "index.json")) as f:
+            return json.load(f)["models"]["lo"]
+
+    def test_named_files_only_checked_and_recorded(self):
+        self.run_mirror()
+        m = self.model()
+        self.assertEqual((m["package"], m["version"], m["licence"]), ("@x/pkg", "1.0.0", "MPL-2.0"))
+        self.assertEqual(sorted(m["files"]), self.files)
+        self.assertEqual(m["files"]["assets/run.js"]["sha"], hashlib.sha256(SMALL).hexdigest())
+        self.assertEqual(len(m["files"]["assets/big.wasm.gz"]["parts"]), 3)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "lo", "package.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.root, "lo", ".download.tgz")))
+        self.run_mirror("--check")
+        self.npm.downloads.clear()
+        self.run_mirror()
+        self.assertEqual(self.npm.downloads, [])
+
+    def test_integrity_mismatch_is_refused(self):
+        self.npm.integrity = "sha512-" + "A" * 86 + "=="
+        with self.assertRaises(SystemExit):
+            self.run_mirror()
+        self.assertFalse(os.path.exists(os.path.join(self.root, "lo", "assets", "run.js")))
+
+    def test_missing_file_and_changed_copy_are_refused(self):
+        self.files.append("assets/none.js")
+        with open(os.path.join(self.root, "sources.json"), "w") as f:
+            json.dump({"npm": [{"dir": "lo", "package": "@x/pkg", "version": "1.0.0", "files": self.files}]}, f)
+        with self.assertRaises(SystemExit):
+            self.run_mirror()
+        self.files.pop()
+        with open(os.path.join(self.root, "sources.json"), "w") as f:
+            json.dump({"npm": [{"dir": "lo", "package": "@x/pkg", "version": "1.0.0", "files": self.files}]}, f)
+        self.run_mirror()
+        with open(os.path.join(self.root, "lo", "assets", "run.js"), "ab") as f:
+            f.write(b"x")
+        with self.assertRaises(SystemExit):
+            self.run_mirror("--check")
 
 
 if __name__ == "__main__":

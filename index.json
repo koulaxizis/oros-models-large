@@ -757,6 +757,24 @@
     }
    ]
   },
+  "libreoffice": {
+   "package": "@bentopdf/libreoffice-wasm",
+   "version": "2.3.1",
+   "source": "https://www.npmjs.com/package/@bentopdf/libreoffice-wasm/v/2.3.1",
+   "tarball": "https://registry.npmjs.org/@bentopdf/libreoffice-wasm/-/libreoffice-wasm-2.3.1.tgz",
+   "integrity": "sha512-LVWvXGsMO96PrVS8ktZXa2EmVwmV52YH4l7GwQHANDqsilU3TWLxk4dTVJuNcfr8vGXfUndQuiwLAymCFywZMA==",
+   "licence": "MPL-2.0 (LibreOffice, The Document Foundation; WebAssembly build by BentoPDF)",
+   "files": {
+    "assets/soffice.wasm.gz": {
+     "size": 48763638,
+     "sha": "36a7d3171b99961c04eb804a5faa5be5079b670935df2b068a1746a7ddc449b8"
+    },
+    "assets/soffice.data.gz": {
+     "size": 28604373,
+     "sha": "2bb76a56f6ebf5dfe214dfb4ceb7ec1370b9d0d5d7c4d66796cf66f762c098e0"
+    }
+   }
+  },
   "realesrgan": {
    "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth (sha256 8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292) and https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-wdn-x4v3.pth (sha256 1641f8c4464b9f097c9fdda5589273713f67cf59f3d909e0bd688f0cee269dca), written as one ONNX by tools/convert_realesrgan.py --wdn (numpy 2.5.5, onnx 1.23.2; no PyTorch)",
    "licence": "BSD-3-Clause (realesrgan/LICENSE), (c) 2021 Xintao Wang",
@@ -764,6 +782,16 @@
     "realesr-general-dni-x4v3.onnx": {
      "size": 9733386,
      "sha": "39c155364114a934812922c10cd056294a39fe0ffcfeae22819a86ff79efa059"
+    }
+   }
+  },
+  "lensfun": {
+   "source": "https://github.com/lensfun/lensfun data/db at commit 4305b30012fc9fff7fe167dafd140116837be698, written as one compact JSON by tools/lensfun_db.py (Python standard library; every number kept as written)",
+   "licence": "CC BY-SA 3.0 (lensfun/LICENSE), (c) the Lensfun contributors",
+   "files": {
+    "lensfun.json": {
+     "size": 1033325,
+     "sha": "9a30153410425348066e6e21bcb6f214eed043dc517dd30d7406138b7497bcc5"
     }
    }
   }

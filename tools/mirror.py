@@ -14,20 +14,28 @@ Standard library only. For every Hugging Face entry it:
   5. records size and SHA-256 in index.json, for a split file also each
      part's ("parts": [{size, sha}, ...]); orOS writes these hashes into its
      own code and checks every download against them.
-Files kept in "local" entries (copies of files orOS shipped itself) are
+For every npm entry ("npm": package, version, files) it reads the
+registry's record of that exact version, downloads the published tarball,
+checks it against the registry's sha512 integrity, takes out only the
+named files (package/<file>, never anything else) and records them the
+same way. Files kept in "local" entries (copies of files orOS shipped itself) are
 only hashed. A file already here with the recorded hash is not fetched again.
 
 Usage: python3 tools/mirror.py [--check]   (--check: verify only, no network)
 """
+import base64
 import hashlib
+import io
 import json
 import os
 import sys
+import tarfile
 import tempfile
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HF = "https://huggingface.co"
+NPM = "https://registry.npmjs.org"
 PART_BYTES = 95 * 1000 * 1000      # largest file kept in the repository
 MAX_BYTES = 1000 * 1000 * 1000     # largest upstream file accepted at all
 UA = {"User-Agent": "oros-models-large-mirror"}
@@ -118,6 +126,57 @@ def whole_ok(dest, rec):
             and sha256_of(dest) == rec["sha"])
 
 
+def npm_files(src, prev, bad, check_only):
+    """Copy the named files of one published npm package version."""
+    d, pkg, ver = src["dir"], src["package"], src["version"]
+    files = {}
+    same = prev.get("package") == pkg and prev.get("version") == ver
+    have = same and all(whole_ok(os.path.join(ROOT, d, p), prev.get("files", {}).get(p, {})) or
+                        parts_ok(os.path.join(ROOT, d, p), prev.get("files", {}).get(p, {})) for p in src["files"])
+    if check_only or have:
+        if not have:
+            bad.extend(d + "/" + p for p in src["files"])
+        return prev
+    meta = get_json("%s/%s/%s" % (NPM, pkg.replace("/", "%2F"), ver))
+    if meta.get("name") != pkg or meta.get("version") != ver:
+        raise SystemExit("npm answered another package: %s@%s" % (pkg, ver))
+    tarball, integrity = meta["dist"]["tarball"], meta["dist"].get("integrity", "")
+    if not tarball.startswith(NPM + "/") or not integrity.startswith("sha512-"):
+        raise SystemExit("npm record without a registry tarball and sha512: %s@%s" % (pkg, ver))
+    tmp = os.path.join(ROOT, d, ".download.tgz")
+    print("download", pkg, ver, flush=True)
+    download(tarball, tmp)
+    try:
+        h = hashlib.sha512()
+        with open(tmp, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        if base64.b64encode(h.digest()).decode() != integrity[len("sha512-"):]:
+            raise SystemExit("tarball differs from the registry's integrity: %s@%s" % (pkg, ver))
+        with tarfile.open(tmp, "r:gz") as tar:
+            for p in src["files"]:
+                try:
+                    m = tar.getmember("package/" + p)
+                except KeyError:
+                    raise SystemExit("not in the package: %s@%s %s" % (pkg, ver, p))
+                if not m.isfile():
+                    raise SystemExit("not a file in the package: %s@%s %s" % (pkg, ver, p))
+                dest = os.path.join(ROOT, d, p)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with tar.extractfile(m) as r, open(dest, "wb") as out:
+                    for chunk in iter(lambda: r.read(1 << 20), b""):
+                        out.write(chunk)
+                files[p] = {"size": os.path.getsize(dest), "sha": sha256_of(dest)}
+                if files[p]["size"] > PART_BYTES:
+                    print("split", pkg, p, flush=True)
+                    files[p]["parts"] = split(dest)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    return {"package": pkg, "version": ver, "source": "%s/package/%s/v/%s" % ("https://www.npmjs.com", pkg, ver),
+            "tarball": tarball, "integrity": integrity, "licence": src.get("licence", ""), "files": files}
+
+
 def main():
     check_only = "--check" in sys.argv
     with open(os.path.join(ROOT, "sources.json"), encoding="utf-8") as f:
@@ -190,6 +249,9 @@ def main():
             "files": files,
             "upstreamOnnx": [{"path": p, "size": s} for p, s in others],
         }
+
+    for src in sources.get("npm", []):
+        models[src["dir"]] = npm_files(src, old.get(src["dir"], {}), bad, check_only)
 
     for src in sources.get("local", []):
         d = src["dir"]
